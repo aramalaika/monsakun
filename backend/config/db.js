@@ -12,4 +12,5 @@ module.exports = mysql.createPool({
   connectionLimit: 10,
   decimalNumbers: true,      // SUM/AVG balik sebagai number, bukan string
   dateStrings: ['DATE'],     // kolom DATE jadi 'YYYY-MM-DD' biar gampang dipakai di frontend
+  ssl: process.env.DB_SSL === 'true' ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined,
 });
